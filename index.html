@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jimoh Kafeel adeoye 2023/12383 IFT 302 Project</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        #searchBar {
+            padding: 10px;
+            width: 80%;
+            max-width: 400px;
+            margin-bottom: 30px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .book-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 250px;
+            transition: transform 0.2s;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            color: #219150;
+            background-color: aqua;
+        }
+        .book-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            height: 45px;
+        }
+        .download-btn {
+            display: inline-block;
+            background-color: #27ae60;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .download-btn:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Kafeel's Library</h1>
+    
+
+    <input type="text" id="searchBar" placeholder="Search for a book title...">
+
+    <div class="grid-container" id="bookGrid">
+        
+        <div class="book-card">
+            <div class="book-title">Building Modern web Applications</div>
+            <a href="building-modern-web-applications-using-angular.9781785880728.73223.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-title">JQuery intro</div>
+            <a href="1.06-jQuery-Intro.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-title">MySQL</div>
+            <a href="Introduction to MySQL.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-title">Javascript</div>
+            <a href="javascript1.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-title">Web Application Protocol</div>
+            <a href="Lecture 1-Overview of WAP.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-title">IFT 302</div>
+            <a href="REAL IFT 302 Notes.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-title">Web Development Training</div>
+            <a href="Web Development Training Notes_ Introduction to Web Development - DEV Community.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-title">XML Basics</div>
+            <a href="XML Basics.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-title">Web Development </div>
+            <a href="MC7501-WEB-APPLICATION-DEVELOPMENT.pdf" download class="download-btn">⬇️ Download PDF</a>
+        </div>
+
+    </div>
+
+    <script>
+        const searchBar = document.getElementById('searchBar');
+        const bookCards = document.querySelectorAll('.book-card');
+
+        searchBar.addEventListener('keyup', function(event) {
+            const searchQuery = event.target.value.toLowerCase();
+
+            bookCards.forEach(function(card) {
+                const title = card.querySelector('.book-title').textContent.toLowerCase();
+                
+                if (title.includes(searchQuery)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
